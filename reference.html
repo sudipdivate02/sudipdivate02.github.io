@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Reference and Leadership — Meet the Founder of SPCL Infotech.">
+    <title>Reference | Sudip Divate</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a111f;
+            --bg-darker: #070c16;
+            --panel: #0d1626;
+            --accent: #d4af37;
+            --accent-bright: #f1d592;
+            --text: #f4f4f9;
+            --text-dim: rgba(244, 244, 249, 0.5);
+            --border: rgba(212, 175, 55, 0.2);
+            --nav-bg: rgba(10, 17, 31, 0.98);
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            background-image: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.03) 0%, var(--bg) 100%);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: url("https://www.transparenttextures.com/patterns/asfalt-light.png");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ---- LOADER ---- */
+        #loader {
+            position: fixed;
+            inset: 0;
+            transform: translateX(0);
+            background: linear-gradient(90deg, #0a111f, #d4af37);
+            z-index: 9999;
+            transition: transform 0.65s cubic-bezier(0.85, 0, 0.15, 1);
+        }
+
+        /* ---- TRANSITION: Gold radial burst ---- */
+        #radial-wipe {
+            position: fixed;
+            top: 50%; left: 50%;
+            width: 100px; height: 100px;
+            background: var(--accent);
+            border-radius: 50%;
+            z-index: 10005;
+            transform: translate(-50%, -50%) scale(0);
+            pointer-events: none;
+        }
+
+        /* ---- NAVIGATION ---- */
+        #navbar {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 28px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: var(--nav-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo { font-weight: 900; font-size: 1.4rem; color: var(--text); text-decoration: none; letter-spacing: -1px; }
+        #nav { display: flex; gap: 25px; align-items: center; }
+
+        #nav a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: color 0.25s;
+            outline-offset: 4px;
+        }
+
+        #nav a:hover, #nav a.active { color: var(--accent); }
+        #nav a:focus-visible { outline: 2px solid var(--accent); border-radius: 2px; }
+
+        #nav a.resume-link {
+            border: 1px solid var(--accent);
+            padding: 6px 16px;
+            border-radius: 2px;
+            transition: color 0.25s, background 0.25s;
+        }
+        #nav a.resume-link:hover { background: var(--accent); color: var(--bg); }
+
+        /* ---- LAYOUT ---- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 160px 20px 80px;
+            position: relative;
+            z-index: 2;
+            animation: pageEnter 0.6s ease-out both;
+        }
+
+        @keyframes pageEnter {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header { margin-bottom: 60px; }
+        .section-header p {
+            color: var(--accent);
+            letter-spacing: 5px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .section-header h2 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 900;
+            letter-spacing: -3px;
+            line-height: 1;
+            color: var(--text);
+        }
+
+        /* ---- FOUNDER SECTION ---- */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.8fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .profile-frame {
+            position: relative;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 15px;
+            transition: border-color 0.3s;
+        }
+        
+        .profile-frame:hover {
+            border-color: var(--accent);
+        }
+
+        .profile-image-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .profile-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%) contrast(110%);
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .profile-frame:hover .profile-image-wrapper img {
+            transform: scale(1.04);
+        }
+
+        /* Corner Tech Decor accents to match cyber theme */
+        .frame-corner {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border: 2px solid var(--accent);
+        }
+        .top-left  { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+        .bottom-right { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+
+        /* ---- BIO CONTENT ---- */
+        .bio-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 45px;
+            position: relative;
+        }
+
+        .meta-header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+        }
+
+        .role-badge {
+            font-size: 0.65rem;
+            color: var(--accent);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 800;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .founder-name {
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            color: var(--text);
+        }
+
+        .bio-text {
+            color: var(--text);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            text-align: justify;
+        }
+
+        /* ---- TECH DATA FOOTER ---- */
+        .terminal-block {
+            padding: 20px 22px;
+            border: 1px dashed var(--border);
+            color: var(--text-dim);
+            font-size: 0.7rem;
+            line-height: 2;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.5px;
+        }
+
+        .terminal-block span {
+            color: var(--accent-bright);
+        }
+
+        .page-exit {
+            opacity: 0;
+            transform: scale(0.98);
+            transition: opacity 0.25s, transform 0.25s;
+        }
+
+        /* ---- RESPONSIVE DESIGN ---- */
+        @media (max-width: 900px) {
+            .profile-grid { grid-template-columns: 1fr; gap: 40px; }
+            .profile-frame { max-width: 400px; margin: 0 auto; }
+            .bio-card { padding: 30px; }
+            .container { padding-top: 120px; }
+            #nav { flex-wrap: wrap; justify-content: center; gap: 10px; }
+            #nav a { font-size: 0.7rem; }
+        }
+
+        @media (max-width: 480px) {
+            .bio-card { padding: 20px; }
+            .founder-name { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader"></div>
+    <div id="radial-wipe" aria-hidden="true"></div>
+
+    <nav id="navbar" role="navigation" aria-label="Main navigation">
+        <a href="index.html" class="logo" aria-label="Sudip — Home">SUDIP.</a>
+        <div id="nav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="skills.html">Skills</a>
+            <a href="projects.html">Projects</a>
+            <a href="resume.pdf" target="_blank" rel="noopener noreferrer" id="resume-btn" class="resume-link">Resume</a>
+            <a href="reference.html" class="active" aria-current="page">Reference</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <main class="container" id="reference-page">
+        <div class="section-header">
+            <p>Executive_Leadership</p>
+            <h2>Corporate_<br>Reference</h2>
+        </div>
+
+        <div class="profile-grid">
+            
+            <div class="profile-frame">
+                <div class="frame-corner top-left"></div>
+                <div class="frame-corner bottom-right"></div>
+                <div class="profile-image-wrapper">
+                    <img src="pfp2.jpg" alt="Sanjay Shah — Founder President">
+                </div>
+            </div>
+
+            <div class="bio-card">
+                <div class="meta-header">
+                    <span class="role-badge">Founder President</span>
+                    <h1 class="founder-name">Sanjay Shah</h1>
+                </div>
+
+                <p class="bio-text">
+                    Sanjay Shah is Founder of SPCL Infotech Services PVT Ltd. established in 2018. Sanjay brings 25 years of management experience. He has been key in establishing and building the company and plays an integral role in SPCL Infotech Services PVT Ltd's strategic planning, alliances, and partnerships. His leadership is playing an important role to grow SPCL Infotech Services through a variety of economic and industry climates. Under his active participation, SPCL Infotech Services Pvt Ltd is now a fast-growing company in software development, testing, Big Data Analytics, & numerous such computer & IT applications. He received his master's degree in 1983 from Shivaji University, Kolhapur.
+                </p>
+
+                <div class="terminal-block" aria-label="Corporate registry data">
+                    // AUTHORITY_NODE: FOUNDER_PRESIDENT<br>
+                    // UPLINK_ESTABLISHED: 2018<br>
+                    // CORE_COMPETENCIES: [SOFTWARE_DEV, TESTING, BIG_DATA_ANALYTICS]<br>
+                    // ACADEMIC_CREDENTIALS: MASTER_DEGREE (SHIVAJI_UNIVERSITY, 1983)
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <small>// © 2026 SPCL Infotech Pvt Ltd. All Rights Reserved.</small>
+    </footer>
+
+    <script>
+        /* -- Active nav highlighter -- */
+        const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+        document.querySelectorAll('#nav a').forEach(link => {
+            link.classList.remove('active');
+            link.removeAttribute('aria-current');
+            if (link.getAttribute('href') === currentPath) {
+                link.classList.add('active');
+                link.setAttribute('aria-current', 'page');
+            }
+        });
+
+        /* -- Smooth Page Intro Slide Out -- */
+        window.addEventListener('load', () => {
+            requestAnimationFrame(() => {
+                document.getElementById('loader').style.transform = 'translateX(100%)';
+            });
+        });
+
+        /* -- Page dynamic transition configuration -- */
+        function isSamePage(href) {
+            try {
+                const t = new URL(href, window.location.href);
+                return t.pathname === window.location.pathname && t.origin === window.location.origin;
+            } catch { return false; }
+        }
+
+        document.querySelectorAll('#nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.id === 'resume-btn' || this.classList.contains('resume-link')) return;
+                if (isSamePage(this.href)) return;
+
+                e.preventDefault();
+                const target = this.href;
+
+                document.getElementById('reference-page').classList.add('page-exit');
+
+                const wipe = document.getElementById('radial-wipe');
+                wipe.style.transition = 'transform 0.32s cubic-bezier(0.7, 0, 0.3, 1)';
+                wipe.style.transform  = 'translate(-50%, -50%) scale(60)';
+
+                setTimeout(() => { window.location.href = target; }, 360);
+            });
+        });
+    </script>
+</body>
+</html>

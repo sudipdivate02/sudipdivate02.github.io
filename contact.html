@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Sudip Divate — Get in touch for project inquiries or collaboration.">
+    <title>Contact | Sudip Divate</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a111f;
+            --bg-darker: #070c16;
+            --panel: #0d1626;
+            --accent: #d4af37;
+            --accent-bright: #f1d592;
+            --text: #f4f4f9;
+            --text-dim: rgba(244, 244, 249, 0.5);
+            --border: rgba(212, 175, 55, 0.2);
+            --nav-bg: rgba(10, 17, 31, 0.98);
+            --input-focus: rgba(212, 175, 55, 0.05);
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            background-image: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.03) 0%, var(--bg) 100%);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: url("https://www.transparenttextures.com/patterns/asfalt-light.png");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ---- LOADER ---- */
+        #loader {
+            position: fixed;
+            inset: 0;
+            transform: translateX(0);
+            background: linear-gradient(90deg, #0a111f, #d4af37);
+            z-index: 9999;
+            transition: transform 0.65s cubic-bezier(0.85, 0, 0.15, 1);
+        }
+
+        /* ---- TRANSITION: Gold radial burst ---- */
+        #radial-wipe {
+            position: fixed;
+            top: 50%; left: 50%;
+            width: 100px; height: 100px;
+            background: var(--accent);
+            border-radius: 50%;
+            z-index: 10005;
+            transform: translate(-50%, -50%) scale(0);
+            pointer-events: none;
+        }
+
+        /* ---- NAVIGATION ---- */
+        #navbar {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 28px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: var(--nav-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo { font-weight: 900; font-size: 1.4rem; color: var(--text); text-decoration: none; letter-spacing: -1px; }
+        #nav { display: flex; gap: 25px; align-items: center; }
+
+        #nav a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: color 0.25s;
+            outline-offset: 4px;
+        }
+
+        #nav a:hover, #nav a.active { color: var(--accent); }
+        #nav a:focus-visible { outline: 2px solid var(--accent); border-radius: 2px; }
+
+        #nav a.resume-link {
+            border: 1px solid var(--accent);
+            padding: 6px 16px;
+            border-radius: 2px;
+            transition: color 0.25s, background 0.25s;
+        }
+        #nav a.resume-link:hover { background: var(--accent); color: var(--bg); }
+
+        /* ---- LAYOUT ---- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 160px 20px 80px;
+            position: relative;
+            z-index: 2;
+            animation: pageEnter 0.6s ease-out both;
+        }
+
+        @keyframes pageEnter {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header { margin-bottom: 60px; }
+        .section-header p {
+            color: var(--accent);
+            letter-spacing: 5px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .section-header h2 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 900;
+            letter-spacing: -3px;
+            line-height: 1;
+            color: var(--text);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* ---- INFO PANEL ---- */
+        .info-panel { display: flex; flex-direction: column; gap: 18px; }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 28px;
+            transition: border-color 0.25s, background 0.25s;
+        }
+        .card:hover { border-color: var(--accent); background: #111b2e; }
+
+        .label-sm {
+            font-size: 0.62rem;
+            color: var(--accent);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+            font-weight: 700;
+        }
+
+        .email-link {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: color 0.25s;
+            word-break: break-all;
+        }
+        .email-link:hover { color: var(--accent); }
+        .email-link:focus-visible { outline: 2px solid var(--accent); border-radius: 2px; outline-offset: 3px; }
+
+        .status-box { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+
+        .status-light {
+            width: 8px; height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent);
+            animation: blink 2s infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+        .status-text { font-size: 0.8rem; color: var(--text-dim); }
+
+        .terminal-block {
+            padding: 20px 22px;
+            border: 1px dashed var(--border);
+            color: var(--text-dim);
+            font-size: 0.68rem;
+            line-height: 2;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.5px;
+        }
+
+        /* ---- FORM ---- */
+        .form-card {
+            padding: 40px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+        }
+
+        .input-group { margin-bottom: 28px; }
+
+        .input-group label {
+            display: block;
+            font-size: 0.68rem;
+            color: var(--text-dim);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        input, textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border);
+            padding: 12px 0;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s, background 0.3s, padding-left 0.3s;
+            -webkit-text-fill-color: var(--text);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-bottom-color: var(--accent);
+            background: linear-gradient(to right, var(--input-focus), transparent);
+            padding-left: 8px;
+        }
+
+        textarea { resize: vertical; min-height: 100px; }
+
+        .execute-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--accent);
+            color: var(--bg);
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 900;
+            font-size: 0.82rem;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
+            text-transform: uppercase;
+            outline-offset: 4px;
+        }
+
+        .execute-btn:hover:not(:disabled) {
+            background: var(--text);
+            color: var(--bg);
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.3);
+        }
+
+        .execute-btn:focus-visible { outline: 2px solid var(--accent); }
+        .execute-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+        #formFeedback {
+            margin-top: 20px;
+            padding: 14px 18px;
+            text-align: center;
+            display: none;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+        }
+
+        #formFeedback.success {
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            background: rgba(212, 175, 55, 0.05);
+            color: var(--accent-bright);
+        }
+
+        #formFeedback.error {
+            border: 1px solid rgba(220, 50, 50, 0.3);
+            background: rgba(220, 50, 50, 0.05);
+            color: #f87171;
+        }
+
+        /* ---- FOOTER ---- */
+        footer {
+            position: relative;
+            z-index: 2;
+            padding: 60px 20px;
+            text-align: center;
+            font-size: 0.90rem;
+            color: var(--text-dim);
+            letter-spacing: 4px;
+            border-top: 1px solid var(--border);
+            text-transform: uppercase;
+            font-family: 'Courier New', monospace;
+        }
+
+        .page-exit {
+            opacity: 0;
+            transform: scale(0.98);
+            transition: opacity 0.25s, transform 0.25s;
+        }
+
+        @media (max-width: 900px) {
+            .contact-grid { grid-template-columns: 1fr; }
+            .container { padding-top: 120px; }
+            #nav { flex-wrap: wrap; justify-content: center; gap: 10px; }
+            #nav a { font-size: 0.7rem; }
+        }
+
+        @media (max-width: 480px) {
+            .form-card { padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader"></div>
+    <div id="radial-wipe" aria-hidden="true"></div>
+
+    <nav id="navbar" role="navigation" aria-label="Main navigation">
+        <a href="index.html" class="logo" aria-label="Sudip — Home">SUDIP.</a>
+        <div id="nav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="skills.html">Skills</a>
+            <a href="projects.html">Projects</a>
+            <a href="resume.pdf" target="_blank" rel="noopener noreferrer" id="resume-btn" class="resume-link">Resume</a>
+            <a href="reference.html">Reference</a>
+            <a href="contact.html" class="active" aria-current="page">Contact</a>
+        </div>
+    </nav>
+
+    <main class="container" id="contact-page">
+        <div class="section-header">
+            <p>Ready_To_Initialize</p>
+            <h2>Establish_<br>Connection</h2>
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="info-panel">
+                <div class="card">
+                    <span class="label-sm">Communication_Protocol</span>
+                    <a href="mailto:sudipdivate2709@gmail.com" class="email-link">sudipdivate2709@gmail.com</a>
+                </div>
+
+                <div class="card">
+                    <span class="label-sm">Signal_Status</span>
+                    <div class="status-box">
+                        <span class="status-light" aria-hidden="true"></span>
+                        <span class="status-text">System_Online: Accepting_Queries</span>
+                    </div>
+                </div>
+
+                <div class="terminal-block" aria-label="System info">
+                    // ENCRYPTION: ACTIVE<br>
+                    // ROUTING: PYTHON_FLASK_API<br>
+                    // EST_RESPONSE: &lt; 24H
+                </div>
+            </div>
+
+            <div class="form-card">
+                <form id="contactForm" novalidate>
+                    <div class="input-group">
+                        <label for="from_name">User_Identity</label>
+                        <input type="text" id="from_name" name="from_name"
+                               placeholder="Enter name" autocomplete="name"
+                               required aria-required="true">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="reply_to">Routing_Address</label>
+                        <input type="email" id="reply_to" name="reply_to"
+                               placeholder="email@domain.com" autocomplete="email"
+                               required aria-required="true">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="message">Data_Payload</label>
+                        <textarea id="message" name="message" rows="4"
+                                  placeholder="Describe the inquiry..."
+                                  required aria-required="true"></textarea>
+                    </div>
+
+                    <button type="submit" class="execute-btn" id="submitBtn">Execute_Send</button>
+                </form>
+
+                <div id="formFeedback" role="status" aria-live="polite"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <small>// © 2026 SPCL Infotech Pvt Ltd. All Rights Reserved.</small>
+    </footer>
+
+    <script>
+        /* ============================================================
+           BACKEND API CONFIGURATION
+           ============================================================ */
+        const API_ENDPOINT = 'http://127.0.0.1:5000/api/contact';
+
+        /* -- Active nav -- */
+        const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+        document.querySelectorAll('#nav a').forEach(link => {
+            link.classList.remove('active');
+            link.removeAttribute('aria-current');
+            if (link.getAttribute('href') === currentPath) {
+                link.classList.add('active');
+                link.setAttribute('aria-current', 'page');
+            }
+        });
+
+        /* -- Loader slide out -- */
+        window.addEventListener('load', () => {
+            requestAnimationFrame(() => {
+                document.getElementById('loader').style.transform = 'translateX(100%)';
+            });
+        });
+
+        /* -- Page transition -- */
+        function isSamePage(href) {
+            try {
+                const t = new URL(href, window.location.href);
+                return t.pathname === window.location.pathname && t.origin === window.location.origin;
+            } catch { return false; }
+        }
+
+        document.querySelectorAll('#nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.id === 'resume-btn' || this.classList.contains('resume-link')) return;
+                if (isSamePage(this.href)) return;
+
+                e.preventDefault();
+                const target = this.href;
+
+                document.getElementById('contact-page').classList.add('page-exit');
+
+                const wipe = document.getElementById('radial-wipe');
+                wipe.style.transition = 'transform 0.32s cubic-bezier(0.7, 0, 0.3, 1)';
+                wipe.style.transform  = 'translate(-50%, -50%) scale(60)';
+
+                setTimeout(() => { window.location.href = target; }, 360);
+            });
+        });
+
+        /* -- Native Asynchronous Form Transmission to Flask -- */
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const name    = document.getElementById('from_name').value.trim();
+            const email   = document.getElementById('reply_to').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const btn     = document.getElementById('submitBtn');
+            const fb      = document.getElementById('formFeedback');
+
+            const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+            if (!name || !email || !message) {
+                showFb('// ERROR: All fields are required.', 'error'); return;
+            }
+            if (!emailOk) {
+                showFb('// ERROR: Invalid routing address.', 'error'); return;
+            }
+
+            // Set UI Processing State
+            btn.textContent = 'Establishing_Uplink...';
+            btn.disabled    = true;
+            fb.style.display = 'none';
+
+            try {
+                const response = await fetch(API_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        message: message
+                    })
+                });
+
+                const rawText = await response.text();
+                let result;
+                
+                try {
+                    result = JSON.parse(rawText);
+                } catch(pErr) {
+                    throw new Error(`Server returned non-JSON data: ${rawText.substring(0, 50)}...`);
+                }
+
+                if (response.ok && result.status === "SUCCESS") {
+                    document.getElementById('contactForm').style.display = 'none';
+                    showFb('// TRANSMISSION_COMPLETE\n// Payload safely written to local database.json.', 'success');
+                } else {
+                    throw new Error(result.message || `Server rejected request with status ${response.status}`);
+                }
+
+            } catch (err) {
+                console.error('Transmission Error details:', err);
+                btn.textContent = 'Execute_Send';
+                btn.disabled    = false;
+                showFb(`// ERROR: ${err.message}`, 'error');
+            }
+        });
+
+        function showFb(text, type) {
+            const el = document.getElementById('formFeedback');
+            el.textContent   = text;
+            el.className     = type;
+            el.style.display = 'block';
+            el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About Sudip Divate — Computer Engineering student specializing in high-performance web architectures.">
+    <title>About | Sudip Divate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;900&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           THE GOLD PROTOCOL CORE (STRICT DARK)
+        ============================================ */
+        :root {
+            --bg: #0a111f;           /* Deep Navy Night */
+            --bg-darker: #070c16;    /* Darker variant for contrast */
+            --panel: #0d1626;        /* Solid Navy Panel */
+            --accent: #d4af37;       /* Metallic Gold */
+            --accent-bright: #f1d592; /* Radiant Gold */
+            --text: #f4f4f9;         /* Off-White */
+            --text-dim: rgba(244, 244, 249, 0.5);
+            --border: rgba(212, 175, 55, 0.15);
+            --nav-bg: rgba(10, 17, 31, 0.98);
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            background-image: linear-gradient(to bottom, var(--bg) 0%, var(--bg-darker) 100%);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: url("https://www.transparenttextures.com/patterns/asfalt-light.png");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ============================================
+           LOADER & TRANSITION
+        ============================================ */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(90deg, #0a111f, #d4af37);
+            z-index: 9999;
+            transition: transform 0.6s cubic-bezier(0.85, 0, 0.15, 1);
+        }
+
+        /* ============================================
+           NAVIGATION
+        ============================================ */
+        #navbar {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 28px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: var(--nav-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo { font-weight: 900; font-size: 1.4rem; color: var(--text); text-decoration: none; }
+        #nav { display: flex; gap: 25px; align-items: center; }
+        #nav a { text-decoration: none; color: var(--text-dim); font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; transition: 0.3s; }
+        #nav a:hover, #nav a.active { color: var(--accent); }
+
+        #nav a.resume-link {
+            border: 1px solid var(--accent);
+            padding: 6px 16px;
+            border-radius: 2px;
+        }
+
+        /* ============================================
+           MAIN LAYOUT
+        ============================================ */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 160px 20px 100px;
+            position: relative;
+            z-index: 1;
+            animation: pageEnter 0.8s ease-out both;
+        }
+
+        @keyframes pageEnter {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        /* ============================================
+           PROFILE SECTION
+        ============================================ */
+        .profile-side { position: sticky; top: 130px; }
+
+        .image-frame {
+            width: 100%; aspect-ratio: 1 / 1;
+            background: var(--bg-darker);
+            border: 1px solid var(--border);
+            position: relative;
+            padding: 10px;
+        }
+
+        .image-frame img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: grayscale(100%) contrast(1.1);
+            transition: 0.5s;
+        }
+
+        .image-frame:hover img { filter: grayscale(0%) contrast(1.1); }
+
+        .identity-tag {
+            margin-top: 24px;
+            padding: 24px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+        }
+
+        .identity-tag h3 { font-size: 1.5rem; margin-bottom: 4px; color: var(--accent); }
+        .identity-tag p { color: var(--text-dim); font-size: 0.7rem; letter-spacing: 3px; font-weight: 700; text-transform: uppercase; }
+
+        /* ============================================
+           CONTENT SECTION
+        ============================================ */
+        .content-side h2 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            margin-bottom: 40px;
+            letter-spacing: -2px;
+            line-height: 1;
+            color: var(--text);
+        }
+
+        .bio-text {
+            font-size: 1.05rem;
+            color: var(--text-dim);
+            line-height: 1.9;
+            margin-bottom: 50px;
+        }
+
+        .bio-text b { color: var(--accent); }
+
+        .data-sector {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .data-card {
+            padding: 30px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            transition: 0.3s ease;
+        }
+
+        .data-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            background: #111b2e;
+        }
+
+        .data-card h4 {
+            color: var(--accent);
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .data-card p { font-size: 0.9rem; color: var(--text-dim); }
+
+        /* ============================================
+           EXIT TRANSITION
+        ============================================ */
+        .page-exit {
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: 0.4s ease-in;
+        }
+
+        @media (max-width: 992px) {
+            .about-grid { grid-template-columns: 1fr; gap: 50px; }
+            .profile-side { position: relative; top: 0; max-width: 450px; margin: 0 auto; }
+            #navbar { padding: 20px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader"></div>
+
+    <nav id="navbar">
+        <a href="index.html" class="logo">SUDIP.</a>
+        <div id="nav">
+            <a href="index.html">Home</a>
+            <a href="about.html" class="active">About</a>
+            <a href="skills.html">Skills</a>
+            <a href="projects.html">Projects</a>
+            <a href="resume.pdf" target="_blank" class="resume-link">Resume</a>
+            <a href="reference.html">Reference</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <main id="about-wrapper" class="container">
+        <div class="about-grid">
+
+            <div class="profile-side">
+                <div class="image-frame">
+                    <img src="pfp.png" alt="Sudip Divate">
+                </div>
+                <div class="identity-tag">
+                    <h3>Sudip Divate</h3>
+                    <p>Core_Engineer.V3</p>
+                </div>
+                <div style="margin-top: 15px; font-size: 0.7rem; color: var(--accent); opacity: 0.6; letter-spacing: 2px;">
+                    PUNE_INDIA // 18.5204° N, 73.8567° E
+                </div>
+            </div>
+
+            <div class="content-side">
+                <h2>The_Blueprint</h2>
+
+                <p class="bio-text">
+                    I am a third-year Computer Engineering student currently specializing in
+                    b>High-Performance Web Architectures</b>.
+                    <br><br>
+                    My goal is to merge mechanical precision with digital aesthetics. I build systems that don't just work—they perform under pressure. Currently bridging the gap between bulletproof backend logic and frontend craftsmanship.
+                </p>
+
+                <div class="data-sector">
+                    <div class="data-card">
+                        <h4>Philosophy</h4>
+                        <p>Build with precision, optimize for scale, and always prioritize the end-user journey.</p>
+                    </div>
+                    <div class="data-card">
+                        <h4>Achievement</h4>
+                        <p>National Level Paper Presentation Winner — analyzing the trajectory of future tech.</p>
+                    </div>
+                    <div class="data-card">
+                        <h4>Focus</h4>
+                        <p>Current R&D in Advanced Frontend Craftsmanship and Scalable Database Management.</p>
+                    </div>
+                    <div class="data-card">
+                        <h4>Soft Skills</h4>
+                        <p>Command Leadership, Public Speaking, and Agile Problem Architecture.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // Active Link Handling
+        const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+        document.querySelectorAll('#nav a').forEach(link => {
+            if (link.getAttribute('href') === currentPath) link.classList.add('active');
+        });
+
+        // Loader Exit
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.transform = 'translateX(100%)';
+            }, 300);
+        });
+
+        // Page Transitions
+        document.querySelectorAll('#nav a').forEach(link => {
+            link.addEventListener('click', function (e) {
+                if (this.classList.contains('resume-link')) return;
+                
+                const target = this.href;
+                if (target === window.location.href) return;
+
+                e.preventDefault();
+                document.getElementById('about-wrapper').classList.add('page-exit');
+                
+                const loader = document.getElementById('loader');
+                loader.style.transition = 'transform 0.5s cubic-bezier(0.85, 0, 0.15, 1)';
+                loader.style.transform = 'translateX(0)';
+
+                setTimeout(() => {
+                    window.location.href = target;
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>

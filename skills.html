@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Skills of Sudip Divate — Programming, frontend architecture, and engineering fundamentals.">
+    <title>Skills | Sudip Divate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a111f;
+            --bg-darker: #070c16;
+            --panel: #0d1626;
+            --accent: #d4af37;
+            --accent-bright: #f1d592;
+            --text: #f4f4f9;
+            --text-dim: rgba(244, 244, 249, 0.5);
+            --border: rgba(212, 175, 55, 0.15);
+            --nav-bg: rgba(10, 17, 31, 0.98);
+            --bar-base: #162235;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            background-image: linear-gradient(to bottom, var(--bg) 0%, var(--bg-darker) 100%);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: url("https://www.transparenttextures.com/patterns/asfalt-light.png");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ---- LOADER ---- */
+        #loader {
+            position: fixed;
+            inset: 0;
+            transform: translateX(0);
+            background: linear-gradient(90deg, #0a111f, #d4af37);
+            z-index: 9999;
+            transition: transform 0.65s cubic-bezier(0.85, 0, 0.15, 1);
+        }
+
+        /* ---- TRANSITION: Venetian blind — skills-specific ----
+           5 horizontal bars that drop down one by one                */
+        .blind-bar {
+            position: fixed;
+            left: 0;
+            width: 100%;
+            height: 20.5vh;
+            background: var(--panel);
+            border-bottom: 1px solid var(--accent);
+            z-index: 10001;
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 0.22s cubic-bezier(0.7, 0, 0.3, 1);
+            pointer-events: none;
+        }
+
+        .blind-bar:nth-child(1) { top: 0;    transition-delay: 0s; }
+        .blind-bar:nth-child(2) { top: 20vh; transition-delay: 0.04s; }
+        .blind-bar:nth-child(3) { top: 40vh; transition-delay: 0.08s; }
+        .blind-bar:nth-child(4) { top: 60vh; transition-delay: 0.12s; }
+        .blind-bar:nth-child(5) { top: 80vh; transition-delay: 0.16s; }
+
+        .blind-bar.close { transform: scaleY(1); }
+
+        /* ---- NAVIGATION ---- */
+        #navbar {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 28px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: var(--nav-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo { font-weight: 900; font-size: 1.4rem; color: var(--text); text-decoration: none; letter-spacing: -1px; }
+        #nav { display: flex; gap: 25px; align-items: center; }
+
+        #nav a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: color 0.25s;
+            outline-offset: 4px;
+        }
+
+        #nav a:hover, #nav a.active { color: var(--accent); }
+        #nav a:focus-visible { outline: 2px solid var(--accent); border-radius: 2px; }
+
+        #nav a.resume-link {
+            border: 1px solid var(--accent);
+            padding: 6px 16px;
+            border-radius: 2px;
+            transition: color 0.25s, background 0.25s;
+        }
+        #nav a.resume-link:hover { background: var(--accent); color: var(--bg); }
+
+        /* ---- CONTAINER ---- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 160px 20px 100px;
+            position: relative;
+            z-index: 2;
+            animation: pageEnter 0.6s ease-out both;
+        }
+
+        @keyframes pageEnter {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header { margin-bottom: 60px; }
+        .section-header p {
+            color: var(--accent);
+            letter-spacing: 4px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .section-header h2 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1;
+            color: var(--text);
+        }
+
+        /* ---- SKILLS GRID ---- */
+        .skills-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 28px;
+        }
+
+        .tech-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 38px;
+            position: relative;
+            transition: border-color 0.3s, transform 0.3s, background 0.3s;
+        }
+
+        .tech-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-6px);
+            background: #111b2e;
+        }
+
+        .tech-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--accent);
+        }
+
+        .module-tag {
+            font-size: 0.58rem;
+            opacity: 0.4;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text);
+            font-weight: 400;
+        }
+
+        /* ---- PROGRESS BARS ---- */
+        .skill-item { margin-bottom: 22px; }
+        .skill-item:last-child { margin-bottom: 0; }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.68rem;
+            color: var(--text-dim);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .skill-info .pct { color: var(--accent-bright); font-weight: 700; }
+
+        .bar-bg {
+            width: 100%;
+            height: 3px;
+            background: var(--bar-base);
+            position: relative;
+            overflow: hidden;
+            border-radius: 2px;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+            width: 0;
+            transition: width 1.8s cubic-bezier(0.19, 1, 0.22, 1);
+            position: relative;
+            border-radius: 2px;
+        }
+
+        .bar-fill::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+            animation: shimmer 3s infinite linear;
+        }
+
+        @keyframes shimmer {
+            0%   { transform: translateX(-100%); }
+            100% { transform: translateX(200%); }
+        }
+
+        /* ---- PILLS ---- */
+        .full-card { grid-column: 1 / -1; }
+
+        .card-desc {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+
+        .pill-box { display: flex; flex-wrap: wrap; gap: 10px; }
+
+        .pill {
+            padding: 8px 18px;
+            border: 1px solid var(--border);
+            font-size: 0.73rem;
+            color: var(--text-dim);
+            transition: border-color 0.25s, color 0.25s, background 0.25s;
+            cursor: default;
+            border-radius: 2px;
+        }
+
+        .pill:hover {
+            border-color: var(--accent);
+            color: var(--accent-bright);
+            background: rgba(212, 175, 55, 0.06);
+        }
+
+        /* ---- EXIT ---- */
+        .page-exit {
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: opacity 0.22s, transform 0.22s;
+        }
+
+        /* ---- RESPONSIVE ---- */
+        @media (max-width: 768px) {
+            #navbar { padding: 18px 5%; }
+            #nav { flex-wrap: wrap; justify-content: center; gap: 12px; }
+            #nav a { font-size: 0.7rem; }
+            .skills-wrapper { grid-template-columns: 1fr; }
+            .full-card { grid-column: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blind-bar" aria-hidden="true"></div>
+    <div class="blind-bar" aria-hidden="true"></div>
+    <div class="blind-bar" aria-hidden="true"></div>
+    <div class="blind-bar" aria-hidden="true"></div>
+    <div class="blind-bar" aria-hidden="true"></div>
+
+    <div id="loader"></div>
+
+    <nav id="navbar" role="navigation" aria-label="Main navigation">
+        <a href="index.html" class="logo" aria-label="Sudip — Home">SUDIP.</a>
+        <div id="nav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="skills.html" class="active" aria-current="page">Skills</a>
+            <a href="projects.html">Projects</a>
+            <a href="resume.pdf" target="_blank" rel="noopener noreferrer" id="resume-btn" class="resume-link">Resume</a>
+            <a href="reference.html">Reference</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <main id="skills-page" class="container">
+        <div class="section-header">
+            <p>Technical_Capabilities</p>
+            <h2>Core Arsenal_</h2>
+        </div>
+
+        <div class="skills-wrapper">
+
+            <div class="tech-card">
+                <h3>Programming <span class="module-tag">Module_01</span></h3>
+                <div class="skill-item">
+                    <div class="skill-info"><span>Java / C++</span><span class="pct">90%</span></div>
+                    <div class="bar-bg" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Java / C++ 90%">
+                        <div class="bar-fill" data-percent="90"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info"><span>Python</span><span class="pct">75%</span></div>
+                    <div class="bar-bg" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="Python 75%">
+                        <div class="bar-fill" data-percent="75"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info"><span>C Programming</span><span class="pct">85%</span></div>
+                    <div class="bar-bg" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="C Programming 85%">
+                        <div class="bar-fill" data-percent="85"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card">
+                <h3>Architecture <span class="module-tag">Module_02</span></h3>
+                <div class="skill-item">
+                    <div class="skill-info"><span>Frontend (HTML/CSS/JS)</span><span class="pct">95%</span></div>
+                    <div class="bar-bg" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100" aria-label="Frontend 95%">
+                        <div class="bar-fill" data-percent="95"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info"><span>UI / UX Design</span><span class="pct">80%</span></div>
+                    <div class="bar-bg" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="UI/UX Design 80%">
+                        <div class="bar-fill" data-percent="80"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info"><span>Responsive Systems</span><span class="pct">90%</span></div>
+                    <div class="bar-bg" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Responsive Systems 90%">
+                        <div class="bar-fill" data-percent="90"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-card full-card">
+                <h3>Engineering Fundamentals <span class="module-tag">System_Core</span></h3>
+                <p class="card-desc">Deep understanding of structural logic and data flow.</p>
+                <div class="pill-box" role="list" aria-label="Engineering fundamentals">
+                    <div class="pill" role="listitem">Data Structures</div>
+                    <div class="pill" role="listitem">OOP Concepts</div>
+                    <div class="pill" role="listitem">MySQL Database</div>
+                    <div class="pill" role="listitem">Computer Networks</div>
+                    <div class="pill" role="listitem">OS Fundamentals</div>
+                    <div class="pill" role="listitem">Software Engineering</div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        /* -- Active nav -- */
+        const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+        document.querySelectorAll('#nav a').forEach(link => {
+            link.classList.remove('active');
+            link.removeAttribute('aria-current');
+            if (link.getAttribute('href') === currentPath) {
+                link.classList.add('active');
+                link.setAttribute('aria-current', 'page');
+            }
+        });
+
+        /* -- Loader out + bar animation -- */
+        window.addEventListener('load', () => {
+            requestAnimationFrame(() => {
+                document.getElementById('loader').style.transform = 'translateX(100%)';
+            });
+
+            setTimeout(() => {
+                document.querySelectorAll('.bar-fill').forEach(bar => {
+                    bar.style.width = bar.getAttribute('data-percent') + '%';
+                });
+            }, 500);
+        });
+
+        /* -- Page transition: Venetian blind drop (skills-specific)
+           Total time: ~380ms                                         -- */
+        function isSamePage(href) {
+            try {
+                const t = new URL(href, window.location.href);
+                return t.pathname === window.location.pathname && t.origin === window.location.origin;
+            } catch { return false; }
+        }
+
+        document.querySelectorAll('#nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.id === 'resume-btn' || this.classList.contains('resume-link')) return;
+                if (isSamePage(this.href)) return;
+
+                e.preventDefault();
+                const target = this.href;
+
+                // Fade content
+                document.getElementById('skills-page').classList.add('page-exit');
+
+                // Drop the blinds
+                document.querySelectorAll('.blind-bar').forEach(bar => bar.classList.add('close'));
+
+                setTimeout(() => { window.location.href = target; }, 380);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Projects by Sudip Divate — Selected works in frontend architecture and core engineering.">
+    <title>Projects | Sudip Divate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a111f;
+            --bg-darker: #070c16;
+            --panel: #0d1626;
+            --accent: #d4af37;
+            --accent-bright: #f1d592;
+            --text: #f4f4f9;
+            --text-dim: rgba(244, 244, 249, 0.5);
+            --border: rgba(212, 175, 55, 0.15);
+            --nav-bg: rgba(10, 17, 31, 0.98);
+            --visual-bg: #050a14;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            background-image: linear-gradient(to bottom, var(--bg) 0%, var(--bg-darker) 100%);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: url("https://www.transparenttextures.com/patterns/asfalt-light.png");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ---- LOADER ---- */
+        #loader {
+            position: fixed;
+            inset: 0;
+            transform: translateX(0);
+            background: linear-gradient(90deg, #0a111f, #d4af37);
+            z-index: 9999;
+            transition: transform 0.65s cubic-bezier(0.85, 0, 0.15, 1);
+        }
+
+        /* ---- TRANSITION: Gold shutter bars sweep from RIGHT (projects-specific)
+           Different from skills (bars drop from top) — these slide horizontally from right.
+           Total time: ~380ms                                                              ---- */
+        .shutter-bar {
+            position: fixed;
+            left: 0;
+            width: 100%;
+            height: 20.5vh;
+            background: var(--accent);
+            border-bottom: 1px solid var(--bg);
+            z-index: 10002;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.22s cubic-bezier(0.7, 0, 0.3, 1);
+            pointer-events: none;
+        }
+
+        .shutter-bar:nth-child(1) { top: 0;    transition-delay: 0s; }
+        .shutter-bar:nth-child(2) { top: 20vh; transition-delay: 0.04s; }
+        .shutter-bar:nth-child(3) { top: 40vh; transition-delay: 0.08s; }
+        .shutter-bar:nth-child(4) { top: 60vh; transition-delay: 0.12s; }
+        .shutter-bar:nth-child(5) { top: 80vh; transition-delay: 0.16s; }
+
+        .shutter-bar.close { transform: scaleX(1); }
+
+        /* ---- NAVIGATION ---- */
+        #navbar {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 28px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: var(--nav-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo { font-weight: 900; font-size: 1.4rem; color: var(--text); text-decoration: none; letter-spacing: -1px; }
+        #nav { display: flex; gap: 25px; align-items: center; }
+
+        #nav a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: color 0.25s;
+            outline-offset: 4px;
+        }
+
+        #nav a:hover, #nav a.active { color: var(--accent); }
+        #nav a:focus-visible { outline: 2px solid var(--accent); border-radius: 2px; }
+
+        #nav a.resume-link {
+            border: 1px solid var(--accent);
+            padding: 6px 16px;
+            border-radius: 2px;
+            transition: color 0.25s, background 0.25s;
+        }
+        #nav a.resume-link:hover { background: var(--accent); color: var(--bg); }
+
+        /* ---- CONTAINER ---- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 180px 20px 60px;
+            position: relative;
+            z-index: 2;
+            animation: pageEnter 0.6s ease-out both;
+        }
+
+        @keyframes pageEnter {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header { margin-bottom: 80px; }
+        .section-header p {
+            color: var(--accent);
+            letter-spacing: 4px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .section-header h2 {
+            font-size: clamp(2.5rem, 10vw, 5.5rem);
+            font-weight: 900;
+            letter-spacing: -3px;
+            line-height: 0.9;
+            color: var(--text);
+        }
+
+        /* ---- PROJECT CARDS ---- */
+        .project-list { display: flex; flex-direction: column; gap: 48px; }
+
+        .project-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            display: flex;
+            overflow: hidden;
+            min-height: 420px;
+            transition: border-color 0.35s, transform 0.35s cubic-bezier(0.2, 1, 0.3, 1), background 0.35s;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-8px);
+            background: #111b2e;
+        }
+
+        .project-visual {
+            flex: 1;
+            background: var(--visual-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-right: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Scanline effect on visual panel */
+        .project-visual::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 3px,
+                rgba(212, 175, 55, 0.02) 3px,
+                rgba(212, 175, 55, 0.02) 4px
+            );
+            pointer-events: none;
+        }
+
+        .visual-label {
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            color: var(--accent);
+            opacity: 0.3;
+            letter-spacing: 4px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-info {
+            flex: 1.4;
+            padding: clamp(30px, 6vw, 70px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .tag {
+            color: var(--accent-bright);
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Small accent line before tag */
+        .tag::before { content: ''; width: 20px; height: 1px; background: var(--accent); flex-shrink: 0; }
+
+        .project-info h3 {
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            font-weight: 900;
+            margin-bottom: 18px;
+            line-height: 1.1;
+            color: var(--text);
+        }
+
+        .project-info p {
+            color: var(--text-dim);
+            line-height: 1.8;
+            font-size: 0.97rem;
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .tech-stack { display: flex; flex-wrap: wrap; gap: 10px; }
+
+        .tech-stack span {
+            font-size: 0.68rem;
+            color: var(--accent);
+            font-family: 'Courier New', monospace;
+            border: 1px solid var(--border);
+            padding: 4px 12px;
+            border-radius: 2px;
+            transition: border-color 0.25s, background 0.25s;
+        }
+
+        .tech-stack span:hover {
+            border-color: var(--accent);
+            background: rgba(212, 175, 55, 0.06);
+        }
+
+        /* ---- FOOTER ---- */
+        footer {
+            position: relative;
+            z-index: 2;
+            padding: 60px 20px;
+            text-align: center;
+            font-size: 0.62rem;
+            color: var(--text-dim);
+            letter-spacing: 3px;
+            border-top: 1px solid var(--border);
+            text-transform: uppercase;
+        }
+
+        /* ---- EXIT ---- */
+        .page-exit {
+            opacity: 0;
+            transform: translateY(-14px);
+            transition: opacity 0.22s, transform 0.22s;
+        }
+
+        /* ---- RESPONSIVE ---- */
+        @media (max-width: 960px) {
+            .project-card { flex-direction: column; min-height: auto; }
+            .project-visual { min-height: 200px; border-right: none; border-bottom: 1px solid var(--border); }
+            .container { padding-top: 140px; }
+            #nav { flex-wrap: wrap; justify-content: center; gap: 12px; }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 120px 16px 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="shutter-bar" aria-hidden="true"></div>
+    <div class="shutter-bar" aria-hidden="true"></div>
+    <div class="shutter-bar" aria-hidden="true"></div>
+    <div class="shutter-bar" aria-hidden="true"></div>
+    <div class="shutter-bar" aria-hidden="true"></div>
+
+    <div id="loader"></div>
+
+    <nav id="navbar" role="navigation" aria-label="Main navigation">
+        <a href="index.html" class="logo" aria-label="Sudip — Home">SUDIP.</a>
+        <div id="nav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="skills.html">Skills</a>
+            <a href="projects.html" class="active" aria-current="page">Projects</a>
+            <a href="resume.pdf" target="_blank" rel="noopener noreferrer" id="resume-btn" class="resume-link">Resume</a>
+            <a href="reference.html">Reference</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <main class="container" id="projects-page">
+        <div class="section-header">
+            <p>Selected_Projects</p>
+            <h2>My<br>Work_</h2>
+        </div>
+
+        <div class="project-list">
+
+            <article class="project-card">
+                <div class="project-visual" aria-hidden="true">
+                    <span class="visual-label">LV_HIFI_GRID_01</span>
+                </div>
+                <div class="project-info">
+                    <div class="tag">Frontend Architecture</div>
+                    <h3>Louis Vuitton Redesign</h3>
+                    <p>Engineering a high-fidelity luxury experience. Focused on fluid motion, responsive grids, and clean, premium code structures to maintain brand prestige.</p>
+                    <div class="tech-stack" aria-label="Technologies used">
+                        <span>#CSS_GRID</span>
+                        <span>#UI_UX</span>
+                        <span>#JS_ANIMATION</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="project-visual" aria-hidden="true">
+                    <span class="visual-label">JAVA_CORE_SYS_02</span>
+                </div>
+                <div class="project-info">
+                    <div class="tag">Core Engineering</div>
+                    <h3>Backend Utility Systems</h3>
+                    <p>A specialized library of Java implementations focusing on algorithmic efficiency, featuring optimized Data Structures and OOP patterns for logic scalability.</p>
+                    <div class="tech-stack" aria-label="Technologies used">
+                        <span>#JAVA_CORE</span>
+                        <span>#ALGORITHMS</span>
+                        <span>#SYSTEM_LOGIC</span>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <footer>
+        <small>© 2026 Sudip Divate — All Rights Reserved</small>
+    </footer>
+
+    <script>
+        /* -- Active nav -- */
+        const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+        document.querySelectorAll('#nav a').forEach(link => {
+            link.classList.remove('active');
+            link.removeAttribute('aria-current');
+            if (link.getAttribute('href') === currentPath) {
+                link.classList.add('active');
+                link.setAttribute('aria-current', 'page');
+            }
+        });
+
+        /* -- Loader slide out -- */
+        window.addEventListener('load', () => {
+            requestAnimationFrame(() => {
+                document.getElementById('loader').style.transform = 'translateX(100%)';
+            });
+        });
+
+        /* -- Page transition: Gold shutters sweep from right (projects-specific)
+           Skills used top-drop navy bars. These are gold + sweep from right — distinct.
+           Total time: ~380ms                                                         -- */
+        function isSamePage(href) {
+            try {
+                const t = new URL(href, window.location.href);
+                return t.pathname === window.location.pathname && t.origin === window.location.origin;
+            } catch { return false; }
+        }
+
+        document.querySelectorAll('#nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.id === 'resume-btn' || this.classList.contains('resume-link')) return;
+                if (isSamePage(this.href)) return;
+
+                e.preventDefault();
+                const target = this.href;
+
+                document.getElementById('projects-page').classList.add('page-exit');
+                document.querySelectorAll('.shutter-bar').forEach(b => b.classList.add('close'));
+
+                setTimeout(() => { window.location.href = target; }, 380);
+            });
+        });
+    </script>
+</body>
+</html>

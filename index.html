@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sudip Divate — Computer Engineer focused on high-performance systems and frontend architecture.">
+    <title>SUDIP | Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a111f;
+            --accent: #d4af37;
+            --accent-glow: #aa8a2e;
+            --accent-dim: rgba(212, 175, 55, 0.1);
+            --text: #f4f4f9;
+            --text-dim: rgba(244, 244, 249, 0.6);
+            --line: rgba(212, 175, 55, 0.15);
+            --nav-bg: rgba(10, 17, 31, 0.95);
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: radial-gradient(circle at 50% 50%, #162235 0%, var(--bg) 100%);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            perspective: 1500px;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: url("https://www.transparenttextures.com/patterns/asfalt-light.png");
+            opacity: 0.04;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* ---- LOADER ---- */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(90deg, #0a111f, #d4af37);
+            z-index: 9999;
+            transition: transform 0.65s cubic-bezier(0.85, 0, 0.15, 1);
+        }
+
+        /* ---- TRANSITION OVERLAY: Gold Curtain (unique to index → other pages) ---- */
+        #curtain {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #0a111f 0%, #d4af37 100%);
+            z-index: 10001;
+            transform: scaleX(0);
+            transform-origin: left;
+            pointer-events: none;
+        }
+
+        /* ---- VIEWPORT ENGINE ---- */
+        #viewport-engine {
+            width: 100%;
+            height: 100vh;
+            transform-style: preserve-3d;
+        }
+
+        /* ---- NAVIGATION ---- */
+        #navbar {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 28px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: var(--nav-bg);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 1.4rem;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        #nav { display: flex; gap: 25px; align-items: center; }
+
+        #nav a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: color 0.25s;
+            outline-offset: 4px;
+        }
+
+        #nav a:hover, #nav a.active { color: var(--accent); }
+        #nav a:focus-visible { outline: 2px solid var(--accent); border-radius: 2px; }
+
+        #nav a.resume-link {
+            border: 1px solid var(--accent);
+            padding: 6px 16px;
+            border-radius: 2px;
+            transition: color 0.25s, background 0.25s;
+        }
+        #nav a.resume-link:hover { background: var(--accent); color: var(--bg); }
+
+        /* ---- HERO ---- */
+        .container {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-tag {
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: var(--accent);
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeUp 0.6s 0.8s forwards;
+        }
+
+        h1 {
+            font-size: clamp(3.5rem, 15vw, 10rem);
+            font-weight: 900;
+            line-height: 0.85;
+            letter-spacing: -4px;
+            margin-bottom: 25px;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+            opacity: 0;
+            animation: fadeUp 0.7s 1s forwards;
+        }
+
+        .description {
+            max-width: 450px;
+            font-size: 1rem;
+            color: var(--text-dim);
+            line-height: 1.6;
+            border-left: 3px solid var(--accent);
+            padding-left: 20px;
+            opacity: 0;
+            animation: fadeUp 0.7s 1.2s forwards;
+        }
+
+        .cta-btn {
+            margin-top: 48px;
+            display: inline-block;
+            padding: 16px 48px;
+            background: linear-gradient(135deg, #d4af37 0%, #f1d592 50%, #aa8a2e 100%);
+            color: #0a111f;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 0.82rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            width: fit-content;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+            opacity: 0;
+            animation: fadeUp 0.7s 1.4s forwards;
+            transition: transform 0.3s, box-shadow 0.3s;
+            outline-offset: 4px;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+        }
+
+        .cta-btn:focus-visible { outline: 2px solid var(--accent); }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ---- COMPUTER DECORATION ---- */
+        .computer-station {
+            position: fixed;
+            right: 10%; top: 50%;
+            transform: translateY(-50%) rotateY(-25deg);
+            width: 420px; height: 300px;
+            z-index: 5;
+            pointer-events: none;
+            opacity: 0;
+            animation: fadeIn 1s 1.6s forwards;
+        }
+
+        .monitor-frame {
+            width: 100%; height: 100%;
+            background: #0d1626;
+            border: 8px solid #1e2a3d;
+            border-radius: 4px;
+            box-shadow: 0 0 50px var(--accent-dim);
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .screen-glow {
+            width: 92%; height: 88%;
+            background: #070c16;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+        }
+
+        .screen-text {
+            color: var(--accent);
+            font-size: 10px;
+            margin-bottom: 6px;
+            opacity: 0;
+            animation: typeIn 0.4s forwards;
+        }
+
+        .screen-text:nth-child(1) { animation-delay: 2.2s; }
+        .screen-text:nth-child(2) { animation-delay: 2.8s; }
+        .screen-text:nth-child(3) { animation-delay: 3.4s; }
+
+        .screen-cursor {
+            width: 8px; height: 12px;
+            background: var(--accent);
+            display: inline-block;
+            animation: blinkCursor 0.8s 3.6s infinite;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn  { to { opacity: 1; } }
+        @keyframes typeIn  { to { opacity: 0.8; } }
+        @keyframes blinkCursor { 0%,100%{opacity:0.8;} 50%{opacity:0;} }
+
+        footer {
+            position: fixed; bottom: 30px; right: 10%;
+            font-size: 0.6rem; color: var(--text-dim); letter-spacing: 2px;
+            z-index: 2;
+        }
+
+        /* ---- RESPONSIVE ---- */
+        @media (max-width: 1100px) {
+            .computer-station { transform: translateY(-50%) rotateY(-20deg) scale(0.75); right: 3%; }
+        }
+
+        @media (max-width: 850px) {
+            .computer-station { display: none; }
+            .container { text-align: center; align-items: center; }
+            .description { border-left: none; border-top: 3px solid var(--accent); padding: 15px 0 0; }
+            #navbar { padding: 18px 5%; }
+            #nav { flex-wrap: wrap; justify-content: center; gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader"></div>
+    <div id="curtain" aria-hidden="true"></div>
+
+    <nav id="navbar" role="navigation" aria-label="Main navigation">
+        <a href="index.html" class="logo" aria-label="Sudip — Home">SUDIP.</a>
+        <div id="nav">
+            <a href="index.html" class="active" aria-current="page">Home</a>
+            <a href="about.html">About</a>
+            <a href="skills.html">Skills</a>
+            <a href="projects.html">Projects</a>
+            <a href="resume.pdf" target="_blank" rel="noopener noreferrer" id="resume-btn" class="resume-link">Resume</a>
+            <a href="reference.html">Reference</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div id="viewport-engine">
+        <main class="container">
+            <p class="hero-tag">Computer Engineering</p>
+            <h1>Sudip<br>Divate</h1>
+            <p class="description">
+                Developing high-performance digital systems. Focused on the intersection of aesthetic frontend architecture and complex backend logic.
+            </p>
+            <a href="projects.html" class="cta-btn" id="transition-trigger">Explore Work</a>
+        </main>
+
+        <div class="computer-station" aria-hidden="true">
+            <div class="monitor-frame">
+                <div class="screen-glow">
+                    <div class="screen-text">> SYSTEM_RESOURCES: STABLE</div>
+                    <div class="screen-text">> ENCRYPTED_CHANNEL_ON</div>
+                    <div class="screen-text">> WAITING_FOR_INPUT...</div>
+                    <div class="screen-cursor"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>© 2026 / ALL RIGHTS RESERVED</footer>
+
+    <script>
+        /* -- Active nav -- */
+        const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+        document.querySelectorAll('#nav a').forEach(link => {
+            link.classList.remove('active');
+            link.removeAttribute('aria-current');
+            if (link.getAttribute('href') === currentPath) {
+                link.classList.add('active');
+                link.setAttribute('aria-current', 'page');
+            }
+        });
+
+        /* -- Loader slide out -- */
+        window.addEventListener('load', () => {
+            requestAnimationFrame(() => {
+                document.getElementById('loader').style.transform = 'translateX(100%)';
+            });
+        });
+
+        /* -- Page transition: Gold Curtain sweep (index-specific) --
+           Total time: ~420ms (curtain sweeps in 280ms, navigate at 380ms)  */
+        function isSamePage(href) {
+            try {
+                const t = new URL(href, window.location.href);
+                return t.pathname === window.location.pathname && t.origin === window.location.origin;
+            } catch { return false; }
+        }
+
+        document.querySelectorAll('#nav a, #transition-trigger').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.id === 'resume-btn' || this.classList.contains('resume-link')) return;
+                if (isSamePage(this.href)) return;
+
+                e.preventDefault();
+                const target = this.href;
+                const curtain = document.getElementById('curtain');
+
+                curtain.style.transition = 'transform 0.28s cubic-bezier(0.7, 0, 0.3, 1)';
+                curtain.style.transform  = 'scaleX(1)';
+
+                setTimeout(() => { window.location.href = target; }, 320);
+            });
+        });
+    </script>
+</body>
+</html>
